@@ -54,7 +54,8 @@ nuScenes **val**, no test-time augmentation, no model ensemble.
 The other nuScenes-R corruptions are not included.
 
 Evaluated with the Docker image of this repository (mmdet3d 1.4.0, PyTorch 2.7) on an NVIDIA
-RTX PRO 6000. The models were trained on NVIDIA H100 with mmdet3d 1.2.0, one seed each.
+RTX PRO 6000. All training here (CMT, MoAD and the MoME router) ran on a single
+NVIDIA H100 with mmdet3d 1.2.0, one seed each.
 Checkpoints are not released yet.
 
 <details>
@@ -229,6 +230,10 @@ python projects/CMT/tests/vis_gt_paste_fade.py \
     --config projects/CMT/configs/cmt_fusion_voxel0100_r50_800x320_cbgs.py \
     --index 3 --epochs 0 15                                    # GT-paste on and off
 ```
+
+## TODO
+
+- [ ] Release the checkpoints
 
 ## License and acknowledgements
 
