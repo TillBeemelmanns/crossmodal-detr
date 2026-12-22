@@ -7,6 +7,7 @@
 [![CMT](https://img.shields.io/badge/CMT-junjie18%2FCMT-181717.svg?logo=github)](https://github.com/junjie18/CMT)
 [![MEFormer](https://img.shields.io/badge/MEFormer-hanchaa%2FMEFormer-181717.svg?logo=github)](https://github.com/hanchaa/MEFormer)
 [![MoME](https://img.shields.io/badge/MoME-konyul%2FMoME-181717.svg?logo=github)](https://github.com/konyul/MoME)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-yellow.svg)](https://huggingface.co/TillBeemelmanns/crossmodal-detr)
 
 </div>
 
@@ -57,7 +58,8 @@ The other nuScenes-R corruptions are not included.
 Evaluated with the Docker image of this repository (mmdet3d 1.4.0, PyTorch 2.7) on an NVIDIA
 RTX PRO 6000. All training here (CMT, MoAD and the MoME router) ran on a single
 NVIDIA H100 with mmdet3d 1.2.0, one seed each.
-Checkpoints are not released yet.
+[Checkpoints and logs](https://huggingface.co/TillBeemelmanns/crossmodal-detr) are on Hugging Face
+(see [Getting started](#getting-started)).
 
 <details>
 <summary><b>CMT true-positive errors</b> (lower is better)</summary>
@@ -156,7 +158,19 @@ bash scripts/create_data.sh
 This writes the info files and the multimodal GT database (about 49 GB of image crops). The database
 stores absolute paths, so build it where you train. Evaluation only needs the info files.
 
-**3. Pretrained image backbones** (training only)
+**3. Download the checkpoints** from [Hugging Face](https://huggingface.co/TillBeemelmanns/crossmodal-detr)
+on the host, into the work dir mounted as `work_dirs/` (about 2.1 GB):
+
+```bash
+hf download TillBeemelmanns/crossmodal-detr --local-dir /path/to/work_dirs
+```
+
+For a single model, add `--include "cmt_fusion_voxel0100_r50_800x320_cbgs/*"` with the folder you need.
+Each folder holds the final checkpoint, the training config and the logs. The checkpoints contain
+weights only, so they are for evaluation and fine-tuning, not for resuming training. They are
+released for non-commercial use (CC BY-NC-SA 4.0).
+
+**4. Pretrained image backbones** (training only)
 
 The camera and fusion models start from a pretrained image backbone. The original authors share them
 on [Google Drive](https://drive.google.com/drive/folders/1wTdG7oG-l-nMa_400jBwJk4mEQmA_xl3?usp=sharing).
@@ -172,13 +186,17 @@ The LiDAR model trains from scratch. The MoAD configs use the same two backbones
 start from a finished MoAD run, and the MoME re-fit from the authors'
 [`mome.pth`](https://github.com/konyul/MoME) in `work_dirs/pretrained/`.
 
-**4. Evaluate**
+**5. Evaluate**
+
+The evaluation scripts use the downloaded checkpoints by default. Pass a path to use another one.
 
 ```bash
-bash scripts/cmt/eval_r50.sh /path/to/epoch_20.pth
+bash scripts/cmt/eval_r50.sh
+bash scripts/meformer/eval_moad_vov.sh
+bash scripts/mome/eval.sh
 ```
 
-**5. Train**
+**6. Train**
 
 ```bash
 bash scripts/cmt/train_r50.sh
@@ -231,10 +249,6 @@ python projects/CMT/tests/vis_gt_paste_fade.py \
     --config projects/CMT/configs/cmt_fusion_voxel0100_r50_800x320_cbgs.py \
     --index 3 --epochs 0 15                                    # GT-paste on and off
 ```
-
-## TODO
-
-- [ ] Release the checkpoints
 
 ## License and acknowledgements
 
