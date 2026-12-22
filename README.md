@@ -2,7 +2,7 @@
 
 # Cross-Modal DETR Models ported to MMDetection3D 1.x
 
-**CMT, MEFormer (MoAD) and MoME for LiDAR-camera 3D Object Detection on nuScenes**
+**CMT, MEFormer and MoME for LiDAR-camera 3D Object Detection on nuScenes**
 
 [![CMT](https://img.shields.io/badge/CMT-junjie18%2FCMT-181717.svg?logo=github)](https://github.com/junjie18/CMT)
 [![MEFormer](https://img.shields.io/badge/MEFormer-hanchaa%2FMEFormer-181717.svg?logo=github)](https://github.com/hanchaa/MEFormer)
@@ -10,14 +10,15 @@
 
 </div>
 
-Detectors on one current OpenMMLab stack, sharing one code base and Docker image.
-All credit for the methods goes to the original authors.
+Detectors on one current mmdetection3d stack, trainable on a **single GPU** closely reproducing the original paper results.
 
 | Project | Method | Upstream |
 |---|---|---|
 | [`projects/CMT`](projects/CMT) | Cross Modal Transformer: one DETR decoder over LiDAR and camera tokens | [junjie18/CMT](https://github.com/junjie18/CMT) |
 | [`projects/MEFormer`](projects/MEFormer) | MoAD decodes with both sensors, LiDAR only and camera only; PME ensembles them | [hanchaa/MEFormer](https://github.com/hanchaa/MEFormer) |
 | [`projects/MoME`](projects/MoME) | Routes each query to one of the three experts, for sensor failures | [konyul/MoME](https://github.com/konyul/MoME) |
+
+All credit for the methods goes to the original authors.
 
 ## Results
 
